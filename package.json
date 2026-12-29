@@ -1,0 +1,21 @@
+﻿{
+  "name": "buywise",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BUYWISE - Legal Awareness for Online Shopping",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "npm --prefix server run dev",
+    "build": "npm --prefix client run build",
+    "lint": "npm --prefix client run lint",
+    "seed": "npm --prefix server run seed",
+    "test:api": "node scripts/test-api.js",
+    "test:ui": "node scripts/test-ui.js",
+    "test": "npm run test:api && npm run test:ui",
+    "android:assets": "powershell -ExecutionPolicy Bypass -File scripts/generate-android-assets.ps1 -AndroidRes client/android/app/src/main/res -ClientPublic client/public",
+    "android:build": "powershell -ExecutionPolicy Bypass -File scripts/build-android.ps1"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0"
+  }
+}
