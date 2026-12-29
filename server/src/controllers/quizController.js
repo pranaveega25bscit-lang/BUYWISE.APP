@@ -21,6 +21,8 @@ const submitQuiz = async (req, res) => {
   const total = quiz.questions.length;
 
   if (req.user) {
+    if (!req.user.quizHistory) req.user.quizHistory = [];
+    req.user.quizHistory.push({ topicId: req.params.topicId, score, total, percent: Math.round((score / total) * 100), takenAt: new Date() });
     const existing = req.user.progress.find(p => p.topicId === req.params.topicId);
     if (existing) {
       existing.score = Math.max(existing.score, score);

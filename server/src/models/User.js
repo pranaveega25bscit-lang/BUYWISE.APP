@@ -9,6 +9,13 @@ module.exports = createModel('User', {
     role: { type: String, enum: ['user', 'admin'], default: 'user' },
     language: { type: String, enum: ['en', 'ta'], default: 'en' },
     bookmarks: [{ type: String }],
+    quizHistory: [{
+      topicId: { type: String },
+      score: { type: Number },
+      total: { type: Number },
+      percent: { type: Number },
+      takenAt: { type: Date, default: Date.now }
+    }],
     progress: [{
       topicId: { type: String, required: true },
       completed: { type: Boolean, default: false },
