@@ -78,7 +78,7 @@ Open that address on any phone connected to the same Wi-Fi. Allow port 5000 thro
 ## Android APK
 
 - Source: `client/android/` (Capacitor 6)
-- Prebuilt debug APK: `apk/BUYWISE-debug.apk` (if present in the repository/artifacts)
+- Prebuilt debug APK: [Download BUYWISE-debug.apk (v1.0.0)](https://github.com/pranaveega25bscit-lang/BUYWISE.APP/releases/download/v1.0.0/BUYWISE-debug.apk) — also at `apk/BUYWISE-debug.apk`
 - Regenerate: `npm run android:build` (detects LAN IP, builds web assets with that API endpoint, syncs Capacitor, runs Gradle)
 - Signed release APK instructions: [docs/RELEASE-SIGNING.md](docs/RELEASE-SIGNING.md)
 - Hosting / APK download link instructions: [docs/APK-HOSTING.md](docs/APK-HOSTING.md)

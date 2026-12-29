@@ -36,4 +36,6 @@ Copy `apk/BUYWISE-debug.apk` to your phone via USB, then open it with a file man
 ## Current status in this repo
 
 - Built APK: `apk/BUYWISE-debug.apk` (real, installable debug build with app icon, splash screen, and baked LAN API endpoint).
-- No public download URL is claimed unless a GitHub Release / host has actually been configured and the asset uploaded using the steps above.
+- Published v1.0.0 GitHub Release with real download URL:
+  `https://github.com/pranaveega25bscit-lang/BUYWISE.APP/releases/download/v1.0.0/BUYWISE-debug.apk`
+- The APK points to the build PC's LAN IP (`192.168.1.5:5000` at release time). On another network, change it inside **Dashboard → Server Connection**, or rebuild with `npm run android:build`.

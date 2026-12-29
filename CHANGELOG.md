@@ -23,3 +23,6 @@ All notable changes to BUYWISE are documented here.
 ### Fixed
 - Repaired mojibake Tamil seed content and emoji icons; seed now refreshes existing built-in translations.
 - Fixed async DB initialization, local model defaults, dot-path/regex queries, `countDocuments`, `insertMany`, and guest quiz submission.
+
+### Released
+- GitHub Release `v1.0.0` with installable `BUYWISE-debug.apk`: https://github.com/pranaveega25bscit-lang/BUYWISE.APP/releases/download/v1.0.0/BUYWISE-debug.apk
