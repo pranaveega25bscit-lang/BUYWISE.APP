@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "buywise",
   "version": "1.0.0",
   "private": true,
@@ -11,7 +11,8 @@
     "seed": "npm --prefix server run seed",
     "test:api": "node scripts/test-api.js",
     "test:ui": "node scripts/test-ui.js",
-    "test": "npm run test:api && npm run test:ui",
+    "test:store": "node scripts/test-store.js",
+    "test": "npm run test:store && npm run test:api && npm run test:ui",
     "android:assets": "powershell -ExecutionPolicy Bypass -File scripts/generate-android-assets.ps1 -AndroidRes client/android/app/src/main/res -ClientPublic client/public",
     "android:build": "powershell -ExecutionPolicy Bypass -File scripts/build-android.ps1"
   },
