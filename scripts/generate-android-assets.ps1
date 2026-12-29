@@ -1,4 +1,4 @@
-﻿param([string]$AndroidRes, [string]$ClientPublic)
+param([string]$AndroidRes, [string]$ClientPublic)
 Add-Type -AssemblyName System.Drawing
 
 function New-Png([int]$w, [int]$h, [string]$file, [bool]$splash) {
