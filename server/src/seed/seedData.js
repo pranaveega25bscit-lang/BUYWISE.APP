@@ -156,15 +156,27 @@ const quizzes = [
 
 async function seedData() {
   let addedTopics = 0;
+  let updatedTopics = 0;
   for (const t of [...topics, ...extraTopics]) {
-    if (!(await Topic.findOne({ id: t.id }))) { await Topic.create(t); addedTopics++; }
+    const existing = await Topic.findOne({ id: t.id });
+    if (!existing) { await Topic.create(t); addedTopics++; }
+    else if (existing.title?.ta !== t.title?.ta || existing.icon !== t.icon) {
+      await Topic.findByIdAndUpdate(existing._id, t);
+      updatedTopics++;
+    }
   }
-  if (addedTopics) console.log(`Seeded ${addedTopics} topics`);
+  if (addedTopics || updatedTopics) console.log(`Seeded ${addedTopics} topics, refreshed ${updatedTopics}`);
   let addedQuizzes = 0;
+  let updatedQuizzes = 0;
   for (const q of [...quizzes, ...extraQuizzes]) {
-    if (!(await Quiz.findOne({ topicId: q.topicId }))) { await Quiz.create(q); addedQuizzes++; }
+    const existing = await Quiz.findOne({ topicId: q.topicId });
+    if (!existing) { await Quiz.create(q); addedQuizzes++; }
+    else if (existing.title?.ta !== q.title?.ta) {
+      await Quiz.findByIdAndUpdate(existing._id, q);
+      updatedQuizzes++;
+    }
   }
-  if (addedQuizzes) console.log(`Seeded ${addedQuizzes} quizzes`);
+  if (addedQuizzes || updatedQuizzes) console.log(`Seeded ${addedQuizzes} quizzes, refreshed ${updatedQuizzes}`);
   const adminEmail = 'admin@buywise.com';
   const adminExists = await User.findOne({ email: adminEmail });
   if (!adminExists) {
