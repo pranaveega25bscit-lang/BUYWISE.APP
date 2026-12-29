@@ -169,3 +169,6 @@ th, td { text-align: left; padding: .7rem .5rem; border-bottom: 1px solid var(--
 .faq-list { display: flex; flex-direction: column; gap: .6rem; }
 .faq-q { width: 100%; display: flex; justify-content: space-between; gap: 1rem; text-align: left; background: none; border: none; font: inherit; font-weight: 700; cursor: pointer; color: var(--text); padding: 0; }
 .faq-a { margin: .75rem 0 0; }
+.review-list { display: flex; flex-direction: column; gap: .75rem; text-align: left; }
+.review-item { padding: .75rem; border-left: 3px solid var(--primary); background: var(--surface-alt, #f8fafc); border-radius: 6px; }
+.review-item p { margin: .25rem 0 0; }

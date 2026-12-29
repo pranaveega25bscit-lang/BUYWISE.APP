@@ -79,7 +79,11 @@ export const translations = {
     complaintTool: 'Complaint Draft',
     content: 'Content',
     faq: 'Frequently Asked Questions',
-    exportCsv: 'Export CSV'
+    exportCsv: 'Export CSV',
+    reviewAnswers: 'Review Answers',
+    hideReview: 'Hide Review',
+    yourAnswer: 'Your answer',
+    correctAnswer: 'Correct answer'
   },
   ta: {
     appName: 'BUYWISE',
@@ -161,6 +165,10 @@ export const translations = {
     complaintTool: 'புகார் வரைவு',
     content: 'உள்ளடக்கம்',
     faq: 'அடிக்கடி கேட்கப்படும் கேள்விகள்',
-    exportCsv: 'CSV ஏற்றுமதி'
+    exportCsv: 'CSV ஏற்றுமதி',
+    reviewAnswers: 'பதில்களை மதிப்பாய்வு செய்',
+    hideReview: 'மதிப்பாய்வை மறை',
+    yourAnswer: 'உங்கள் பதில்',
+    correctAnswer: 'சரியான பதில்'
   }
 };

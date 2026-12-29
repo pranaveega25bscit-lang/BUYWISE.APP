@@ -9,6 +9,7 @@ export default function QuizRunner({ quiz, onFinished }) {
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState([]);
   const [result, setResult] = useState(null);
+  const [review, setReview] = useState(false);
   const [error, setError] = useState('');
   const { user, refreshUser } = useAuth();
   const { t, pick } = useLanguage();
@@ -52,9 +53,21 @@ export default function QuizRunner({ quiz, onFinished }) {
         {result.percent >= 60 ? <p className="success-text">{t('wellDone')}</p> : <p className="muted">{t('tryAgain')}</p>}
         {result.offline && <p className="muted">{t('offlineReady')} — result saved locally</p>}
         <div className="row gap">
-          <button className="btn btn-primary" onClick={() => { setIndex(0); setAnswers([]); setResult(null); }}>{t('restart')}</button>
+          <button className="btn btn-outline" onClick={() => setReview(!review)}>{review ? t('hideReview') : t('reviewAnswers')}</button>
+          <button className="btn btn-primary" onClick={() => { setIndex(0); setAnswers([]); setResult(null); setReview(false); }}>{t('restart')}</button>
           <Link to="/quizzes" className="btn btn-outline">{t('quizzes')}</Link>
         </div>
+        {review && (
+          <div className="review-list section">
+            {questions.map((q, i) => (
+              <div className="review-item" key={i}>
+                <strong>{i + 1}. {pick(q.q)}</strong>
+                <p className={answers[i] === q.answerIndex ? 'success-text small' : 'small'}>{t('yourAnswer')}: {answers[i] != null ? pick(q.options[answers[i]]) : '—'}</p>
+                <p className="success-text small">{t('correctAnswer')}: {pick(q.options[q.answerIndex])}</p>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     );
   }
