@@ -1,4 +1,4 @@
-﻿const BASE = 'http://127.0.0.1:5000/api';
+const BASE = 'http://127.0.0.1:5000/api';
 const assert = (cond, msg) => { if (!cond) throw new Error('FAIL: ' + msg); console.log('PASS: ' + msg); };
 
 async function req(path, opts = {}, token) {
@@ -13,7 +13,7 @@ async function req(path, opts = {}, token) {
 
 (async () => {
   const health = await req('/health');
-  assert(health.status === 200 && health.data.status === 'ok', 'health check');
+  assert(health.status === 200 && health.data.status === 'ok' && health.data.database, 'health check reports database mode');
 
   const topics = await req('/topics');
   assert(topics.status === 200 && topics.data.length === 9, 'get 9 topics');
@@ -68,6 +68,9 @@ async function req(path, opts = {}, token) {
   const submit = await req('/quizzes/consumer-rights-basics/submit', { method: 'POST', body: JSON.stringify({ answers: [0, 0, 0] }) }, token);
   assert(submit.status === 200 && submit.data.score === 3 && submit.data.percent === 100, 'submit quiz with perfect score');
 
+  const meAfterQuiz = await req('/auth/me', {}, token);
+  assert(meAfterQuiz.status === 200 && (meAfterQuiz.data.user.quizHistory || []).length >= 1, 'quiz attempt saved in user history');
+
   const prof = await req('/auth/profile', { method: 'PUT', body: JSON.stringify({ name: 'Updated User', language: 'ta' }) }, token);
   assert(prof.status === 200 && prof.data.user.language === 'ta', 'update profile');
 
@@ -83,6 +86,15 @@ async function req(path, opts = {}, token) {
 
   const stats = await req('/admin/stats', {}, adminToken);
   assert(stats.status === 200 && stats.data.users >= 2 && stats.data.topics === 9, 'admin stats');
+
+  const cats = await req('/admin/analytics/categories', {}, adminToken);
+  assert(cats.status === 200 && cats.data.length >= 3, 'admin category analytics');
+
+  const customId = 'api_test_topic_' + Date.now();
+  const createdTopic = await req('/admin/topics', { method: 'POST', body: JSON.stringify({ id: customId, category: 'Consumer Rights', icon: '📘', order: 99, title: { en: 'API Test', ta: 'சோதனை' }, summary: { en: 'Test', ta: 'சோதனை' }, content: { en: 'Test body', ta: 'சோதனை' } }) }, adminToken);
+  assert(createdTopic.status === 201 && createdTopic.data.id === customId, 'admin creates bilingual topic');
+  const deletedTopic = await req(`/admin/topics/${customId}`, { method: 'DELETE' }, adminToken);
+  assert(deletedTopic.status === 200, 'admin deletes topic');
 
   const users = await req('/admin/users', {}, adminToken);
   assert(users.status === 200 && users.data.length >= 2, 'admin users list');

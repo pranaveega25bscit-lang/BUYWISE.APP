@@ -40,7 +40,8 @@ class Query {
       }
     }
     if (this._populate) {
-      const target = store.collection(this._populate);
+      const collectionName = this._populate.charAt(0).toUpperCase() + this._populate.slice(1);
+      const target = store.collection(collectionName);
       const val = out[this._populate];
       if (val) {
         const found = target.find(d => String(d._id) === String(val));

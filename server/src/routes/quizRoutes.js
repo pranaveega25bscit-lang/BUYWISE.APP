@@ -1,10 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const { getQuizzes, getQuizByTopic, submitQuiz } = require('../controllers/quizController');
-const { protect } = require('../middleware/auth');
+const { optionalAuth } = require('../middleware/auth');
 
 router.get('/', getQuizzes);
 router.get('/:topicId', getQuizByTopic);
-router.post('/:topicId/submit', submitQuiz);
+router.post('/:topicId/submit', optionalAuth, submitQuiz);
 
 module.exports = router;
