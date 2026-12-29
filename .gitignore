@@ -1,9 +1,14 @@
-﻿node_modules/
+node_modules/
 .env
 .env.local
 server/.env
 client/dist/
 client/node_modules/
 server/node_modules/
+server/data/
+backups/
+*.keystore
+client/android/app/build/
+client/android/.gradle/
 *.log
 .DS_Store
