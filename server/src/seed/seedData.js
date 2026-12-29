@@ -155,16 +155,16 @@ const quizzes = [
 ];
 
 async function seedData() {
-  const topicCount = await Topic.countDocuments();
-  if (topicCount === 0) {
-    for (const t of [...topics, ...extraTopics]) await Topic.create(t);
-    console.log('Seeded topics');
+  let addedTopics = 0;
+  for (const t of [...topics, ...extraTopics]) {
+    if (!(await Topic.findOne({ id: t.id }))) { await Topic.create(t); addedTopics++; }
   }
-  const quizCount = await Quiz.countDocuments();
-  if (quizCount === 0) {
-    for (const q of [...quizzes, ...extraQuizzes]) await Quiz.create(q);
-    console.log('Seeded quizzes');
+  if (addedTopics) console.log(`Seeded ${addedTopics} topics`);
+  let addedQuizzes = 0;
+  for (const q of [...quizzes, ...extraQuizzes]) {
+    if (!(await Quiz.findOne({ topicId: q.topicId }))) { await Quiz.create(q); addedQuizzes++; }
   }
+  if (addedQuizzes) console.log(`Seeded ${addedQuizzes} quizzes`);
   const adminEmail = 'admin@buywise.com';
   const adminExists = await User.findOne({ email: adminEmail });
   if (!adminExists) {
