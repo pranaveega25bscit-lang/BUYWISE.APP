@@ -158,3 +158,6 @@ th, td { text-align: left; padding: .7rem .5rem; border-bottom: 1px solid var(--
   .nav-links { top: 60px; }
 }
 .complaint-draft { white-space: pre-wrap; word-wrap: break-word; font-family: inherit; font-size: .94rem; background: var(--bg); padding: 1rem; border-radius: 10px; border: 1px solid var(--border); max-height: 520px; overflow-y: auto; }
+.pwa-bar:empty { display: none; }
+.pwa-bar { display: flex; justify-content: center; gap: .75rem; padding: .35rem 1rem; }
+.pwa-offline { background: #fef3c7; color: #92400e; padding: .35rem .85rem; border-radius: 999px; font-size: .85rem; font-weight: 600; }

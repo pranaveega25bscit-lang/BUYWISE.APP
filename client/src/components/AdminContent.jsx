@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import api, { getErrorMessage } from '../services/api';
 import { useLanguage } from '../context/LanguageContext';
 

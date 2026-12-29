@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { LanguageProvider } from './context/LanguageContext';
 import Navbar from './components/Navbar';
+import PwaStatus from './components/PwaStatus';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import Learn from './pages/Learn';
@@ -19,6 +20,7 @@ export default function App() {
       <AuthProvider>
         <BrowserRouter>
           <Navbar />
+          <PwaStatus />
           <main className="main">
             <Routes>
               <Route path="/" element={<Home />} />
