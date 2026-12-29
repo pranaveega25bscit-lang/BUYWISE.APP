@@ -21,7 +21,12 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(morgan('dev'));
 
-app.get('/api/health', (req, res) => res.json({ status: 'ok', name: 'BUYWISE API' }));
+app.get('/api/health', (req, res) => res.json({
+  status: 'ok',
+  name: 'BUYWISE API',
+  database: global.__BUYWISE_LOCAL_DB__ ? 'local-persistent-store' : 'mongodb',
+  timestamp: new Date().toISOString()
+}));
 
 app.use('/api/auth', authRoutes);
 app.use('/api/topics', topicRoutes);
