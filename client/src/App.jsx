@@ -3,6 +3,7 @@ import { AuthProvider } from './context/AuthContext';
 import { LanguageProvider } from './context/LanguageContext';
 import Navbar from './components/Navbar';
 import PwaStatus from './components/PwaStatus';
+import ScrollToTop from './components/ScrollToTop';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import Learn from './pages/Learn';
@@ -36,6 +37,7 @@ export default function App() {
             </Routes>
           </main>
           <Footer />
+          <ScrollToTop />
         </BrowserRouter>
       </AuthProvider>
     </LanguageProvider>
