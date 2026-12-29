@@ -1,6 +1,8 @@
 ﻿const Topic = require('../models/Topic');
 const Quiz = require('../models/Quiz');
 const User = require('../models/User');
+const extraTopics = require('./extraTopics');
+const extraQuizzes = require('./extraQuizzes');
 
 const topics = [
   {
@@ -155,12 +157,12 @@ const quizzes = [
 async function seedData() {
   const topicCount = await Topic.countDocuments();
   if (topicCount === 0) {
-    for (const t of topics) await Topic.create(t);
+    for (const t of [...topics, ...extraTopics]) await Topic.create(t);
     console.log('Seeded topics');
   }
   const quizCount = await Quiz.countDocuments();
   if (quizCount === 0) {
-    for (const q of quizzes) await Quiz.create(q);
+    for (const q of [...quizzes, ...extraQuizzes]) await Quiz.create(q);
     console.log('Seeded quizzes');
   }
   const adminEmail = 'admin@buywise.com';
