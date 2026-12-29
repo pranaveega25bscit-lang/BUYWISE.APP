@@ -1,4 +1,4 @@
-﻿import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -21,6 +21,7 @@ export default function Navbar() {
           <NavLink to="/" end>{t('home')}</NavLink>
           <NavLink to="/learn">{t('learn')}</NavLink>
           <NavLink to="/quizzes">{t('quizzes')}</NavLink>
+          <NavLink to="/complaint">{t('complaintTool')}</NavLink>
           {user && <NavLink to="/dashboard">{t('dashboard')}</NavLink>}
           {user && user.role === 'admin' && <NavLink to="/admin">{t('admin')}</NavLink>}
         </nav>

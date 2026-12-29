@@ -1,0 +1,16 @@
+{
+  "appId": "com.buywise.legalawareness",
+  "appName": "BUYWISE",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true,
+      "backgroundColor": "#0f766e",
+      "showSpinner": false
+    }
+  }
+}

@@ -1,10 +1,18 @@
-﻿import axios from 'axios';
+import axios from 'axios';
 
-const API_BASE = import.meta.env.VITE_API_URL || '/api';
+const DEFAULT_API = import.meta.env.VITE_API_URL || '/api';
 
-const api = axios.create({ baseURL: API_BASE, timeout: 15000 });
+export const getApiBase = () => localStorage.getItem('buywise_api_url') || DEFAULT_API;
+export const setApiBase = (url) => {
+  const clean = (url || '').trim().replace(/\/+$/, '');
+  if (clean) localStorage.setItem('buywise_api_url', clean.endsWith('/api') ? clean : clean + '/api');
+  else localStorage.removeItem('buywise_api_url');
+};
+
+const api = axios.create({ baseURL: getApiBase(), timeout: 15000 });
 
 api.interceptors.request.use((config) => {
+  config.baseURL = getApiBase();
   const token = localStorage.getItem('buywise_token');
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;

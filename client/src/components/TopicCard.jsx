@@ -1,14 +1,14 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
-import { getErrorMessage } from '../services/api';
+
 
 export default function TopicCard({ topic, isBookmarked, isCompleted, onToggleBookmark, onToggleComplete }) {
   const { t, pick } = useLanguage();
   const { user } = useAuth();
   const [expanded, setExpanded] = useState(false);
-  const hasQuiz = true;
+
 
   const handleBookmark = async () => {
     if (!user) return;

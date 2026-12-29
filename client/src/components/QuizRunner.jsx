@@ -1,5 +1,5 @@
-﻿import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import api, { getErrorMessage } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -12,7 +12,7 @@ export default function QuizRunner({ quiz, onFinished }) {
   const [error, setError] = useState('');
   const { user, refreshUser } = useAuth();
   const { t, pick } = useLanguage();
-  const navigate = useNavigate();
+
 
   const questions = quiz.questions || [];
   const current = questions[index];

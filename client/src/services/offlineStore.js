@@ -1,4 +1,4 @@
-﻿const CACHE_KEY = 'buywise_offline_cache';
+const CACHE_KEY = 'buywise_offline_cache';
 
 export function saveCache(key, data) {
   try {

@@ -1,4 +1,4 @@
-﻿import { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { useTopics } from '../hooks/useContent';
 import { loadCache } from '../services/offlineStore';
 import { useTopicActions } from '../hooks/useTopicActions';

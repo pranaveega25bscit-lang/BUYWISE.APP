@@ -1,4 +1,4 @@
-﻿import { Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useQuizzes } from '../hooks/useContent';
 import { useLanguage } from '../context/LanguageContext';
 import { loadCache } from '../services/offlineStore';

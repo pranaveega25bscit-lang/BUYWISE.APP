@@ -1,4 +1,4 @@
-﻿export const translations = {
+export const translations = {
   en: {
     appName: 'BUYWISE',
     tagline: 'Legal Awareness for Online Shopping',
@@ -75,7 +75,8 @@
     saveProfile: 'Save Profile',
     profileUpdated: 'Profile updated',
     confirmDelete: 'Delete this user?',
-    subCategories: 'Consumer Rights, Online Fraud, Returns & Refunds, Legal Awareness'
+    subCategories: 'Consumer Rights, Online Fraud, Returns & Refunds, Legal Awareness',
+    complaintTool: 'Complaint Draft'
   },
   ta: {
     appName: 'BUYWISE',
@@ -153,6 +154,7 @@
     saveProfile: 'சுயவிவரம் சேமி',
     profileUpdated: 'சுயவிவரம் புதுப்பிக்கப்பட்டது',
     confirmDelete: 'இந்தப் பயனரை நீக்கவா?',
-    subCategories: 'நுகர்வோர் உரிமைகள், ஆன்லைன் மோசடி, திரும்பப் பெறுதல், சட்ட விழிப்புணர்வு'
+    subCategories: 'நுகர்வோர் உரிமைகள், ஆன்லைன் மோசடி, திரும்பப் பெறுதல், சட்ட விழிப்புணர்வு',
+    complaintTool: 'புகார் வரைவு'
   }
 };

@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   --primary: #0f766e;
   --primary-dark: #115e59;
   --primary-light: #ccfbf1;
@@ -157,3 +157,4 @@ th, td { text-align: left; padding: .7rem .5rem; border-bottom: 1px solid var(--
   .nav-inner { min-height: 60px; }
   .nav-links { top: 60px; }
 }
+.complaint-draft { white-space: pre-wrap; word-wrap: break-word; font-family: inherit; font-size: .94rem; background: var(--bg); padding: 1rem; border-radius: 10px; border: 1px solid var(--border); max-height: 520px; overflow-y: auto; }

@@ -1,6 +1,6 @@
-﻿import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import api, { getErrorMessage } from '../services/api';
+import api, { getErrorMessage, getApiBase, setApiBase } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useTopics } from '../hooks/useContent';
@@ -19,6 +19,8 @@ export default function Dashboard() {
   const [error, setError] = useState('');
   const [feedback, setFeedback] = useState('');
   const [fbMsg, setFbMsg] = useState('');
+  const [serverUrl, setServerUrl] = useState(getApiBase());
+  const [serverMsg, setServerMsg] = useState('');
 
   useEffect(() => {
     const queue = getOfflineQueue();
@@ -103,6 +105,19 @@ export default function Dashboard() {
             <button className="btn btn-primary" type="submit">{t('saveProfile')}</button>
           </form>
         </div>
+      </div>
+
+      <div className="card section">
+        <h3>Server Connection (Android / Wi-Fi)</h3>
+        <p className="muted small">Enter the PC LAN address shown by start.bat, e.g. http://10.186.118.210:5000/api</p>
+        {serverMsg && <div className="alert alert-success">{serverMsg}</div>}
+        <form onSubmit={(e) => { e.preventDefault(); setApiBase(serverUrl); setServerMsg('Server URL saved'); }} className="form">
+          <input value={serverUrl} onChange={e => setServerUrl(e.target.value)} placeholder="http://192.168.1.10:5000/api" />
+          <div className="row gap">
+            <button className="btn btn-primary" type="submit">Save Server URL</button>
+            <button className="btn btn-outline" type="button" onClick={() => { setApiBase(''); setServerUrl(getApiBase()); setServerMsg('Using default server'); }}>Reset</button>
+          </div>
+        </form>
       </div>
 
       <div className="card section">

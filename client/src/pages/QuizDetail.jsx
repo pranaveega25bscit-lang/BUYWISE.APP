@@ -1,4 +1,4 @@
-﻿import { useParams, Link } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { useQuizzes, useTopics } from '../hooks/useContent';
 import { useLanguage } from '../context/LanguageContext';
 import QuizRunner from '../components/QuizRunner';
