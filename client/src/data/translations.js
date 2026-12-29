@@ -77,7 +77,8 @@ export const translations = {
     confirmDelete: 'Delete this user?',
     subCategories: 'Consumer Rights, Online Fraud, Returns & Refunds, Legal Awareness',
     complaintTool: 'Complaint Draft',
-    content: 'Content'
+    content: 'Content',
+    faq: 'Frequently Asked Questions'
   },
   ta: {
     appName: 'BUYWISE',
@@ -157,6 +158,7 @@ export const translations = {
     confirmDelete: 'இந்தப் பயனரை நீக்கவா?',
     subCategories: 'நுகர்வோர் உரிமைகள், ஆன்லைன் மோசடி, திரும்பப் பெறுதல், சட்ட விழிப்புணர்வு',
     complaintTool: 'புகார் வரைவு',
-    content: 'உள்ளடக்கம்'
+    content: 'உள்ளடக்கம்',
+    faq: 'அடிக்கடி கேட்கப்படும் கேள்விகள்'
   }
 };

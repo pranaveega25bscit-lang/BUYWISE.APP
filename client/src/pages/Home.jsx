@@ -4,6 +4,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { useTopicActions } from '../hooks/useTopicActions';
 import TopicCard from '../components/TopicCard';
+import FaqAccordion from '../components/FaqAccordion';
 
 export default function Home() {
   const { topics } = useTopics();
@@ -50,6 +51,11 @@ export default function Home() {
               onToggleBookmark={handleBookmark} onToggleComplete={handleComplete} />
           ))}
         </div>
+      </section>
+
+      <section className="container section">
+        <div className="section-head"><h2>{t('faq')}</h2></div>
+        <FaqAccordion />
       </section>
 
       <section className="container section">
