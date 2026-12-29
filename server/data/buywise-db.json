@@ -1037,6 +1037,20 @@
       "progress": [],
       "name": "UI Tester",
       "email": "ui_1798535784297@buywise.com"
+    },
+    {
+      "_id": "faaeeecbe75c7a3263ab7bee",
+      "createdAt": "2026-12-29T09:47:32.101Z",
+      "updatedAt": "2026-12-29T09:47:32.217Z",
+      "role": "user",
+      "language": "en",
+      "bookmarks": [
+        "consumer-rights-basics"
+      ],
+      "quizHistory": [],
+      "progress": [],
+      "name": "UI Tester",
+      "email": "ui_1798537651284@buywise.com"
     }
   ],
   "Feedback": [
@@ -1069,6 +1083,22 @@
       "createdAt": "2026-12-29T09:16:26.808Z",
       "updatedAt": "2026-12-29T09:16:26.808Z",
       "user": "05edf13f49c621b32ba8e928",
+      "name": "UI Tester",
+      "message": "UI feedback works"
+    },
+    {
+      "_id": "552eeada7f0b1061628465a9",
+      "createdAt": "2026-12-29T09:47:27.093Z",
+      "updatedAt": "2026-12-29T09:47:27.093Z",
+      "user": "4187d3aaac886cea27bd4d46",
+      "name": "Updated User",
+      "message": "Great app!"
+    },
+    {
+      "_id": "7ae6f5016e0c2e7309b04bc4",
+      "createdAt": "2026-12-29T09:47:33.737Z",
+      "updatedAt": "2026-12-29T09:47:33.737Z",
+      "user": "faaeeecbe75c7a3263ab7bee",
       "name": "UI Tester",
       "message": "UI feedback works"
     }
