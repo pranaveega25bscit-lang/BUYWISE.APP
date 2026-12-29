@@ -16,7 +16,7 @@ export default function Navbar() {
           <span className="brand-mark">BW</span>
           <span className="brand-text">{t('appName')}</span>
         </Link>
-        <button className="nav-toggle" aria-label="Menu" onClick={() => document.querySelector('.nav-links').classList.toggle('open')}>☰</button>
+        <button className="nav-toggle" aria-label="Menu" aria-expanded="false" onClick={(e) => { const nav = document.querySelector('.nav-links'); nav.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', nav.classList.contains('open') ? 'true' : 'false'); }}>☰</button>
         <nav className="nav-links">
           <NavLink to="/" end>{t('home')}</NavLink>
           <NavLink to="/learn">{t('learn')}</NavLink>

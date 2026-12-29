@@ -20,9 +20,10 @@ export default function App() {
     <LanguageProvider>
       <AuthProvider>
         <BrowserRouter>
+          <a className="skip-link" href="#main-content">Skip to content</a>
           <Navbar />
           <PwaStatus />
-          <main className="main">
+          <main className="main" id="main-content">
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/learn" element={<Learn />} />
