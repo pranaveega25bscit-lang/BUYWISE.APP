@@ -47,6 +47,32 @@ export default function Dashboard() {
   const scored = progress.filter(p => p.total > 0);
   const avgScore = scored.length ? Math.round(scored.reduce((s, p) => s + (p.score / p.total) * 100, 0) / scored.length) : 0;
   const pct = topics.length ? Math.round((completedCount / topics.length) * 100) : 0;
+  const history = user.quizHistory || [];
+
+  const downloadCertificate = () => {
+    const lines = [
+      'BUYWISE - Legal Awareness for Online Shopping',
+      '=============================================',
+      `Certificate of Learning Progress`,
+      `Awarded to: ${user.name} (${user.email})`,
+      `Date: ${new Date().toLocaleDateString()}`,
+      `Topics completed: ${completedCount} / ${topics.length}`,
+      `Quizzes attempted: ${history.length}`,
+      `Average score: ${avgScore}%`,
+      '',
+      'Quiz History:',
+      ...history.map((h, i) => `${i + 1}. ${h.topicId}: ${h.score}/${h.total} (${h.percent}%) - ${new Date(h.takenAt).toLocaleString()}`),
+      '',
+      t('legalNotice')
+    ];
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'BUYWISE-progress-certificate.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
   const saveProfile = async (e) => {
     e.preventDefault(); setMsg(''); setError('');
@@ -77,6 +103,9 @@ export default function Dashboard() {
       </div>
 
       <div className="progress-bar-wrap"><div className="progress-bar" style={{ width: `${pct}%` }} /></div>
+      <div className="row gap" style={{ marginBottom: '1.5rem' }}>
+        <button className="btn btn-outline btn-sm" onClick={downloadCertificate}>Download Progress Certificate</button>
+      </div>
 
       <div className="two-col">
         <div className="card">
@@ -128,6 +157,17 @@ export default function Dashboard() {
           <button className="btn btn-primary" type="submit">{t('sendFeedback')}</button>
         </form>
       </div>
+
+      {history.length > 0 && (
+        <div className="card section">
+          <h3>Recent Quiz Attempts</h3>
+          <ul className="list">
+            {history.slice(-8).reverse().map((h, i) => (
+              <li key={i}><span>{h.topicId}</span><span className="badge">{h.percent}%</span></li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <div className="section-head"><h2>{t('exploreTopics')}</h2></div>
       <div className="grid-3">
