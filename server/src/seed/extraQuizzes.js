@@ -1,4 +1,4 @@
-﻿const extraQuizzes = [
+const extraQuizzes = [
   {
     topicId: 'dark-patterns-misleading-ads',
     title: { en: 'Dark Patterns Quiz', ta: 'இருண்ட வடிவமைப்புகள் வினாடி வினா' },

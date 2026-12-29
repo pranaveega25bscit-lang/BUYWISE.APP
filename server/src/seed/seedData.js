@@ -1,4 +1,4 @@
-﻿const Topic = require('../models/Topic');
+const Topic = require('../models/Topic');
 const Quiz = require('../models/Quiz');
 const User = require('../models/User');
 const extraTopics = require('./extraTopics');

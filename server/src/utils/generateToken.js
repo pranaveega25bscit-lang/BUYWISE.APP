@@ -1,4 +1,4 @@
-﻿const jwt = require('jsonwebtoken');
+const jwt = require('jsonwebtoken');
 
 const generateToken = (id) => {
   if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 16) {

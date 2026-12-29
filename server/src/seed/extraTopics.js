@@ -1,4 +1,4 @@
-﻿const extraTopics = [
+const extraTopics = [
   {
     id: 'dark-patterns-misleading-ads',
     category: 'Consumer Rights',

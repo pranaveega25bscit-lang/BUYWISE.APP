@@ -1,4 +1,4 @@
-﻿const { createModel } = require('../config/orm');
+const { createModel } = require('../config/orm');
 
 module.exports = createModel('Feedback', {
   schema: {

@@ -10,6 +10,7 @@ const topicRoutes = require('./routes/topicRoutes');
 const quizRoutes = require('./routes/quizRoutes');
 const progressRoutes = require('./routes/progressRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const adminContentRoutes = require('./routes/adminContentRoutes');
 const feedbackRoutes = require('./routes/feedbackRoutes');
 
 const app = express();
@@ -27,6 +28,7 @@ app.use('/api/topics', topicRoutes);
 app.use('/api/quizzes', quizRoutes);
 app.use('/api/progress', progressRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/admin', adminContentRoutes);
 app.use('/api/feedback', feedbackRoutes);
 
 const clientDist = path.join(__dirname, '../../client/dist');

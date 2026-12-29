@@ -1,4 +1,4 @@
-﻿const store = require('./store');
+const store = require('./store');
 
 function makeRecord(Model, raw) {
   const rec = Object.assign(Object.create(Model.prototype), raw);
@@ -114,6 +114,14 @@ class LocalModel {
     store.persist();
     const rec = makeRecord(this, merged);
     return options.select ? rec : rec;
+  }
+  async deleteOne(filter = {}) {
+    const docs = store.collection(this.modelName);
+    const idx = docs.findIndex(d => store.matches(d, filter));
+    if (idx < 0) return { deletedCount: 0 };
+    docs.splice(idx, 1);
+    store.persist();
+    return { deletedCount: 1 };
   }
   async findByIdAndDelete(id) {
     const docs = store.collection(this.modelName);

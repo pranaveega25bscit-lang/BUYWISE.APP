@@ -1,4 +1,4 @@
-﻿const attempts = new Map();
+const attempts = new Map();
 
 function rateLimit(max = 15, windowMs = 15 * 60 * 1000) {
   return (req, res, next) => {

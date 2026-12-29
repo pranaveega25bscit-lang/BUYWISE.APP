@@ -1,4 +1,4 @@
-﻿const { createModel } = require('../config/orm');
+const { createModel } = require('../config/orm');
 const bcrypt = require('bcryptjs');
 
 module.exports = createModel('User', {
