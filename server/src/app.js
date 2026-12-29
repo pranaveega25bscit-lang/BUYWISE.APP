@@ -15,8 +15,29 @@ const feedbackRoutes = require('./routes/feedbackRoutes');
 
 const app = express();
 
-app.use(helmet({ contentSecurityPolicy: false }));
-app.use(cors({ origin: true, credentials: true }));
+const allowedCorsOrigins = (process.env.CLIENT_ORIGIN || '')
+  .split(',')
+  .map(o => o.trim())
+  .filter(Boolean);
+
+const isAllowedOrigin = (origin) => {
+  if (!origin) return true;
+  if (allowedCorsOrigins.includes(origin) || allowedCorsOrigins.includes('*')) return true;
+  if (['capacitor://localhost', 'ionic://localhost'].includes(origin)) return true;
+  try {
+    const host = new URL(origin).hostname.toLowerCase();
+    return host === 'localhost' || host === '127.0.0.1' ||
+      /^10\./.test(host) || /^192\.168\./.test(host) || /^172\.(1[6-9]|2\d|3[01])\./.test(host);
+  } catch { return false; }
+};
+
+app.use(helmet({ contentSecurityPolicy: false, referrerPolicy: { policy: 'strict-origin-when-cross-origin' }, frameguard: { action: 'deny' } }));
+app.use(cors({
+  origin: (origin, callback) => isAllowedOrigin(origin)
+    ? callback(null, true)
+    : callback(new Error('Origin not allowed by CORS')),
+  credentials: true
+}));
 app.use(express.json());
 app.use(cookieParser());
 app.use(morgan('dev'));
