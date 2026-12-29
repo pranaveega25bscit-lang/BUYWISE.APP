@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import api, { getErrorMessage } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
+import AdminContent from '../components/AdminContent';
 
 export default function Admin() {
   const { user } = useAuth();
@@ -50,6 +51,7 @@ export default function Admin() {
         <button className={`chip ${tab === 'overview' ? 'active' : ''}`} onClick={() => setTab('overview')}>{t('progress')}</button>
         <button className={`chip ${tab === 'users' ? 'active' : ''}`} onClick={() => setTab('users')}>{t('manageUsers')}</button>
         <button className={`chip ${tab === 'feedback' ? 'active' : ''}`} onClick={() => setTab('feedback')}>{t('feedback')}</button>
+        <button className={`chip ${tab === 'content' ? 'active' : ''}`} onClick={() => setTab('content')}>{t('content')}</button>
       </div>
 
       {tab === 'overview' && stats && (
@@ -89,6 +91,8 @@ export default function Admin() {
           </table>
         </div>
       )}
+
+      {tab === 'content' && <AdminContent />}
 
       {tab === 'feedback' && (
         <div className="card">
