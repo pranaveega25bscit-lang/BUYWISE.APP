@@ -1,4 +1,4 @@
-﻿const puppeteer = require('puppeteer-core');
+const puppeteer = require('puppeteer-core');
 const assert = (cond, msg) => { if (!cond) throw new Error('FAIL: ' + msg); console.log('PASS: ' + msg); };
 const BASE = 'http://127.0.0.1:5000';
 
@@ -81,7 +81,8 @@ const BASE = 'http://127.0.0.1:5000';
   await page.click('button[type="submit"]');
   await page.waitForSelector('a[href="/admin"]', { timeout: 10000 });
   await page.click('a[href="/admin"]');
-  await page.waitForSelector('.stats-grid', { timeout: 10000 });
+  await page.waitForFunction(() => location.pathname === '/admin' && document.body.textContent.includes('Admin Dashboard'), { timeout: 10000 });
+  await page.waitForSelector('.chips .chip:nth-child(2)', { timeout: 10000 });
   assert(page.url().endsWith('/admin'), 'Admin dashboard accessible');
   await page.click('.chips .chip:nth-child(2)');
   await page.waitForSelector('table tbody tr');
