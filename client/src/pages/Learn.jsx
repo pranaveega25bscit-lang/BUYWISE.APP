@@ -1,4 +1,5 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useTopics } from '../hooks/useContent';
 import { loadCache } from '../services/offlineStore';
 import { useTopicActions } from '../hooks/useTopicActions';
@@ -7,8 +8,16 @@ import { useLanguage } from '../context/LanguageContext';
 import TopicCard from '../components/TopicCard';
 
 export default function Learn() {
-  const [query, setQuery] = useState('');
-  const [category, setCategory] = useState('');
+  const [params, setParams] = useSearchParams();
+  const [query, setQuery] = useState(params.get('q') || '');
+  const [category, setCategory] = useState(params.get('category') || '');
+
+  useEffect(() => {
+    const next = new URLSearchParams();
+    if (query.trim()) next.set('q', query.trim());
+    if (category) next.set('category', category);
+    setParams(next, { replace: true });
+  }, [query, category, setParams]);
   const { topics, loading, offline } = useTopics(query, category);
   const { user } = useAuth();
   const { t } = useLanguage();
