@@ -18,6 +18,9 @@ const BASE = 'http://127.0.0.1:5000';
   assert(hero.includes('Shop Smart'), 'Home hero renders');
   const cards = await page.$$eval('.topic-card', els => els.length);
   assert(cards === 6, 'Home shows featured topic cards');
+  await page.click('.faq-q');
+  const faqOpen = await page.$('.faq-a');
+  assert(!!faqOpen, 'Bilingual FAQ accordion expands');
 
   await page.select('.lang-select', 'ta');
   await new Promise(r => setTimeout(r, 200));
@@ -48,6 +51,9 @@ const BASE = 'http://127.0.0.1:5000';
   await page.waitForSelector('.result-score', { timeout: 10000 });
   const score = await page.$eval('.result-score', el => el.textContent);
   assert(score === '100%', 'Guest quiz submit shows score');
+  await page.click('.quiz-result .btn-outline');
+  const reviewItems = await page.$$eval('.review-item', els => els.length);
+  assert(reviewItems === 3, 'Quiz answer review lists all questions');
 
   const email = 'ui_' + Date.now() + '@buywise.com';
   await page.goto(BASE + '/register', { waitUntil: 'networkidle2' });
@@ -64,6 +70,8 @@ const BASE = 'http://127.0.0.1:5000';
   await page.goto(BASE + '/dashboard', { waitUntil: 'networkidle2' });
   const hasBm = await page.$eval('.two-col', el => el.textContent.includes('Consumer Rights'));
   assert(hasBm, 'Bookmark appears in Dashboard');
+  const hasCert = await page.$$eval('button', els => els.some(e => e.textContent.includes('Download Progress Certificate')));
+  assert(hasCert, 'Dashboard offers progress certificate');
 
   await page.type('textarea', 'UI feedback works');
   await page.evaluate(() => {
@@ -88,6 +96,12 @@ const BASE = 'http://127.0.0.1:5000';
   await page.waitForSelector('table tbody tr');
   const rows = await page.$$eval('table tbody tr', els => els.length);
   assert(rows >= 2, 'Admin user management table shows users');
+  await page.click('.chips .chip:nth-child(4)');
+  const contentForm = await page.$('.chips .chip:nth-child(4)');
+  assert(!!contentForm, 'Admin content management tab opens');
+  await page.goto(BASE + '/complaint', { waitUntil: 'networkidle2' });
+  const complaintForm = await page.$$eval('button', els => els.some(e => e.textContent.includes('Generate Complaint')));
+  assert(complaintForm, 'Complaint generator renders form');
 
   await page.setViewport({ width: 390, height: 844 });
   await page.goto(BASE, { waitUntil: 'networkidle2' });
