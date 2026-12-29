@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const router = express.Router();
 const { getProgress, markComplete, toggleBookmark } = require('../controllers/progressController');
 const { protect } = require('../middleware/auth');

@@ -1,4 +1,4 @@
-﻿const Topic = require('../models/Topic');
+const Topic = require('../models/Topic');
 
 const getTopics = async (req, res) => {
   const { q, category } = req.query;

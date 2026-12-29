@@ -1,8 +1,6 @@
 ﻿require('dotenv').config();
 const os = require('os');
-const app = require('./src/app');
 const connectDB = require('./src/config/db');
-const seedData = require('./src/seed/seedData');
 
 const PORT = process.env.PORT || 5000;
 const HOST = '0.0.0.0';
@@ -20,6 +18,8 @@ function getLocalIp() {
 (async () => {
   try {
     await connectDB();
+    const app = require('./src/app');
+    const seedData = require('./src/seed/seedData');
     await seedData();
     app.listen(PORT, HOST, () => {
       const ip = getLocalIp();

@@ -1,9 +1,10 @@
-﻿const mongoose = require('mongoose');
+﻿const { createModel } = require('../config/orm');
 
-const feedbackSchema = new mongoose.Schema({
-  user: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
-  name: String,
-  message: { type: String, required: true },
-}, { timestamps: true });
-
-module.exports = mongoose.model('Feedback', feedbackSchema);
+module.exports = createModel('Feedback', {
+  schema: {
+    user: String,
+    name: String,
+    message: { type: String, required: true }
+  },
+  options: { timestamps: true }
+});

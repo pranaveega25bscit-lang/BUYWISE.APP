@@ -1,4 +1,4 @@
-﻿const User = require('../models/User');
+const User = require('../models/User');
 
 const getProgress = async (req, res) => {
   res.json({ progress: req.user.progress, bookmarks: req.user.bookmarks });

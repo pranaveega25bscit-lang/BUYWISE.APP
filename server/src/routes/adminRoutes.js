@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const router = express.Router();
 const { stats, users, updateRole, deleteUser, getFeedbacks } = require('../controllers/adminController');
 const { protect, adminOnly } = require('../middleware/auth');
